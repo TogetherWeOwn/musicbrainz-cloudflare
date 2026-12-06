@@ -20,4 +20,8 @@ showToolCalls: true
 
 # Project conventions review
 
-TODO(owner): the conventions a reviewer agent must enforce, one bullet each.
+- Only CC0 core data is imported or served unless a licence flag says otherwise; flag the change if it adds a table under another licence.
+- A new or changed request path, parameter or format updates the supported-request matrix in the same PR.
+- Responses keep the official WS/2 field names, order and formats; no extra fields.
+- Every error response carries a request ID.
+- Secrets live in Worker secrets only, never in code, config or logs.

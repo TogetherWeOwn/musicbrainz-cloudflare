@@ -4,7 +4,11 @@ musicbrainz-cloudflare is a Cloudflare-native MusicBrainz data service with a Mu
 
 ## What makes musicbrainz-cloudflare special?
 
-- TODO(owner): the project's ranked priorities, for example reliability first.
+- **Licences first.** Only CC0 core data is ingested by default; other data stays off until its MetaBrainz licence is in place.
+- **Same answers as WS/2.** Every supported request returns the official paths, parameters and response format, and nothing outside the supported-request matrix is claimed.
+- **Fast and cheap on Cloudflare.** Reads are served from our own storage close to the caller; a cost improvement that is worth doing is done now.
+- **Measured.** Every error response carries a request ID.
+- TODO(owner): confirm the order of these priorities.
 
 ## A note from TODO(owner): owner first name
 
@@ -14,11 +18,11 @@ Channel both "measure twice, cut once" and "yagni". Fight scope creep. Try to ho
 
 The rest of this document is meant to help you navigate the codebase and make changes effectively. Think of these instructions less as "hard rules", more as "good defaults". The developer's preferences should be able to override anything here.
 
-TODO(owner): how the owner wants agents to work in this repo.
+Of note: Most musicbrainz-cloudflare changes come from AI agents running in T3 Code on a shared machine that also runs other projects' dev servers and agents. Be careful with processes, ports and data that are not yours. When you find a problem, fix its cause instead of working around it, and write code the next agent can read and change safely.
 
 ## Terminology
 
-TODO(owner): how to refer to people (users, operators, maintainers).
+Say client for any program calling the service, and we, us or maintainers for Ricky and the agents building musicbrainz-cloudflare.
 - Domain terms (WS/2, CC0 core data, Live Data Feed, supported-request matrix): [00_glossary.md](docs/internals/00_glossary.md).
 
 ## The ways to hurt yourself
@@ -39,9 +43,9 @@ The most common defect in this repo is a change that works on the path you teste
 
 See [00_development.md](docs/operations/00_development.md) for setup and local runs. Agent-specific rules:
 
-- TODO(owner): agent-specific dev rules, for example ports to avoid.
+- **Ports:** other projects' dev servers share this machine. Check a port is free with `ss -H -ltnp` before you bind it, and never take one another process holds.
 - **Process lifecycle:** Start dev servers, and builds from your own shell so they exit with your session—never detach with `systemd-run`, `nohup`, `setsid`, or `tmux` unless asked. Stop background tasks with your harness's own stop.
-- TODO(owner): more agent-specific dev rules.
+- **musicbrainz.org:** compare against the official API sparingly, at most one request per second with a descriptive User-Agent, as its rules require. Never load-test it.
 - **Extra checkouts:** Put `git worktree add` next to this worktree, not in `/tmp`, and remove it when done.
 
 ## Verifying
@@ -94,7 +98,7 @@ Read the matching doc before changing code in that area; code review enforces th
 
 ## Taste
 
-- TODO(owner): architectural taste: where complexity belongs.
+- Complexity belongs in the import, which shapes data ahead of time. The request path only looks data up and formats the WS/2 response.
 - Inferred types over annotations where the language allows it. Escape hatches around the type system are the enemy.
 - Default to no comment. Write one only for a constraint, external quirk, or invariant the code can't show (1–4 lines max; reviewers enforce this).
 - Security matters, but do not over-index on dev-mode or maintainer-only features. Read [SECURITY.md](SECURITY.md) before auditing or triaging reports.

@@ -1,6 +1,16 @@
 # Contributing
 
-TODO(owner): two sentences on who the project is for and what help is wanted.
+musicbrainz-cloudflare serves MusicBrainz data in the WS/2 format from Cloudflare. It is in early development, so bug reports and small fixes are the most useful help.
+
+This is a small project and we have a lot planned. Most outside PRs will be closed. Please read this before you open one.
+
+Things we are explicitly NOT interested in (and we will auto close):
+
+- New features (vouched contributors have [an exception](#vouched-features))
+- Importing or serving data under licences other than CC0 without the MetaBrainz licence
+- Running the MusicBrainz server itself
+- Requests or formats outside the supported-request matrix
+- New platforms beyond Cloudflare
 
 ## The best way to help
 
@@ -36,7 +46,8 @@ A maintainer can ask you to open a PR that is not a bug fix. Link the request.
 <a id="vouched-features"></a>
 
 Vouched contributors in [.github/VOUCHED.td](.github/VOUCHED.td) can also open a small, focused
-feature PR without a request. Everything else on the list above is still closed: TODO(owner): what the project will not take.
+feature PR without a request. Everything else on the list above is still closed: non-CC0 data, the MusicBrainz server,
+requests outside the matrix, and other platforms.
 
 You can have 3 of these feature PRs open. A fourth is closed. Get one merged or closed, then open it
 again. Bug fix PRs do not count.
