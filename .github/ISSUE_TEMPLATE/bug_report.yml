@@ -30,7 +30,6 @@ body:
       options:
         - WS/2 API
         - Data import
-        - Docs
         - Build, CI, or release tooling
         - Docs
         - Not sure
@@ -43,8 +42,8 @@ body:
       label: Steps to reproduce
       description: Provide a minimal, deterministic repro.
       placeholder: |
-1. Request /ws/2/release/<mbid>?inc=recordings&fmt=json
-2. Compare the response with musicbrainz.org
+        1. Request /ws/2/release/<mbid>?inc=recordings&fmt=json
+        2. Compare the response with musicbrainz.org
     validations:
       required: true
 

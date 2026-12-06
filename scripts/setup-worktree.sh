@@ -37,7 +37,7 @@ fi
 # Install exactly what the lockfile says; a stale lockfile must fail, not be rewritten.
 cd "$worktree"
 git config core.hooksPath .githooks
-@echo 'no dependencies to install' 2>&1 | tee "$log"
+echo 'no dependencies to install' 2>&1 | tee "$log"
 
 # Worktrees link main-checkout env files; replace only symlinks so real files always survive.
 # The list starts with one file and grows with the project.
