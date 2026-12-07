@@ -31,7 +31,7 @@ The service will serve public MusicBrainz data, so the data itself is not secret
 - Check the reported commit against `main`. Reports often trail fixes.
 - Prove a finding with a failing test at the lowest layer that shows it, as
   [Verifying](AGENTS.md#verifying) describes. Do not run a PoC against
-  any deployed instance of the service; use a dev server on seeded data.
+  the imported MusicBrainz data in any deployed instance or any live environment; use a dev server on seeded data.
 - Treat report attachments as untrusted. Extract them into an empty directory
   outside the worktree and read PoCs before running anything.
 - Fix confirmed findings rather than filing them. Keep advisory details out of
