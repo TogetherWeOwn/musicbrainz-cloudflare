@@ -2,7 +2,7 @@
 
 ## Using the service
 
-TODO(owner): the service is not available yet; add one bullet link per user guide when it is.
+The service is not available yet. Each user guide gets a link here when it ships.
 
 ---
 

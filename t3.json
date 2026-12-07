@@ -3,7 +3,7 @@
   "scripts": [
     {
       "name": "Dev",
-      "command": "# TODO(owner): the local dev command once the first Worker exists (for example npx wrangler dev)",
+      "command": "echo 'No Worker yet: the first Worker PR sets the dev command (npx wrangler dev)'",
       "icon": "play",
       "stopOnSettle": true
     },

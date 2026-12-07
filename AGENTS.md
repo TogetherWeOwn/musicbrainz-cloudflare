@@ -8,7 +8,6 @@ musicbrainz-cloudflare is a Cloudflare-native MusicBrainz data service with a Mu
 - **Same answers as WS/2.** Every supported request returns the official paths, parameters and response format, and nothing outside the supported-request matrix is claimed.
 - **Fast and cheap on Cloudflare.** Reads are served from our own storage close to the caller; a cost improvement that is worth doing is done now.
 - **Measured.** Every error response carries a request ID.
-- TODO(owner): confirm the order of these priorities.
 
 ## A note from Ricky
 

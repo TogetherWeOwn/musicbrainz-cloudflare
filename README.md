@@ -3,7 +3,7 @@
 A Cloudflare-native MusicBrainz data service with a MusicBrainz WS/2-compatible API.
 
 - Serves MusicBrainz data from our own storage on Cloudflare Workers; it does not run the MusicBrainz server.
-- Phase 1 covers the endpoints NNTune needs, using the official WS/2 request paths, parameters and response format.
+- Phase 1 covers a first set of WS/2 requests, using the official request paths, parameters and response format.
 - Long-term goal: full WS/2 mirror parity, so any client configured for a MusicBrainz mirror can use it.
 - Only CC0 core data is ingested by default. Data under other licences (for example CC BY-NC-SA derived tables and the Live Data Feed) stays disabled unless the required MetaBrainz licence is in place.
 
@@ -19,8 +19,8 @@ currently deferred pending prerequisites; there is no committed service date.
 The source is public, while the intended service is private. Anonymous access to
 any hosted service is not promised.
 
-The initial intention is to support the MusicBrainz WS/2 requests needed by
-NNTune on Cloudflare. Before claiming broader mirror compatibility, the project
+The initial intention is to support a first set of MusicBrainz WS/2 requests on
+Cloudflare. Before claiming broader mirror compatibility, the project
 will define an explicit supported-request matrix covering paths, parameters,
 paging and response formats. Full mirror parity is a long-term goal, not a
 current capability or delivery commitment.

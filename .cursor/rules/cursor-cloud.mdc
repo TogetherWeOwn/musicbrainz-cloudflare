@@ -5,4 +5,4 @@ alwaysApply: true
 
 There is no code to install or run yet. `make check` runs the placeholder targets.
 
-TODO(owner): how a cloud agent installs and runs this project once the first Worker exists.
+How a cloud agent installs and runs the project will be added here by the PR that adds the first Worker.

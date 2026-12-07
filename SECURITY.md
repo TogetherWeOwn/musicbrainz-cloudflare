@@ -12,11 +12,12 @@ in their area.
 
 ## The model in one paragraph
 
-The service will serve public MusicBrainz data, so the data itself is not secret. What must hold: data under licences we do not hold is never served, the service cannot be used to reach other hosts, and abuse cannot run up our Cloudflare bill. TODO(owner): who is trusted and what each boundary protects once the first Worker exists.
+The service will serve public MusicBrainz data, so the data itself is not secret. What must hold: data under licences we do not hold is never served, the service cannot be used to reach other hosts, and abuse cannot run up our Cloudflare bill. Planned trust: the Cloudflare account and the GitHub environment secrets are trusted; every caller is not. There is no code yet, so the boundaries are recorded here by the PR that adds the first Worker.
 
 ## How to audit and triage
 
-- Name the precondition first. TODO(owner): which actors the report assumes.
+- Name the precondition first: an anonymous caller, a client holding an API key, or the
+  operator (the Cloudflare account and GitHub environment secrets).
 - Read tests and comments beside the code before calling a behaviour a defect.
   They show author intent and are evidence, not a decision: a test can pin a
   behaviour nobody chose, and a comment can be stale. Only this file and the
@@ -30,7 +31,7 @@ The service will serve public MusicBrainz data, so the data itself is not secret
 - Check the reported commit against `main`. Reports often trail fixes.
 - Prove a finding with a failing test at the lowest layer that shows it, as
   [Verifying](AGENTS.md#verifying) describes. Do not run a PoC against
-  TODO(owner): where the imported MusicBrainz data will be stored or any live environment; use a dev server on seeded data.
+  any deployed instance of the service; use a dev server on seeded data.
 - Treat report attachments as untrusted. Extract them into an empty directory
   outside the worktree and read PoCs before running anything.
 - Fix confirmed findings rather than filing them. Keep advisory details out of

@@ -3,4 +3,4 @@ name: test-ws2
 description: Use when verifying a change to the WS/2 API against a real request.
 ---
 
-TODO(owner): how to run the Worker locally and compare responses with musicbrainz.org (no code exists yet).
+There is no Worker to test yet. The PR that adds the first Worker fills this in: how to run it locally and compare its responses with the same requests to musicbrainz.org.

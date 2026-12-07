@@ -251,4 +251,4 @@ ENV/**
 **/e2e/**
 
 # ---- musicbrainz-cloudflare ----
-# TODO(owner): generated or vendored paths specific to this project (none yet)
+# No generated or vendored paths yet.

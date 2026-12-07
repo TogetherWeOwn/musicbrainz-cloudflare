@@ -26,7 +26,8 @@ Using the musicbrainz-cloudflare name, wordmark, logo, icons, or branding in you
 
 The only official musicbrainz-cloudflare websites and distributions are:
 
-- Websites: TODO(owner): official domains and accounts.
+- Websites: none yet.
+- Source: the [TogetherWeOwn](https://github.com/TogetherWeOwn) GitHub organization.
 
 ## Contact
 

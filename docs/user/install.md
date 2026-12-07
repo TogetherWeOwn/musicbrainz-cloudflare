@@ -1,3 +1,3 @@
 # Use musicbrainz-cloudflare
 
-TODO(owner): how a client points at the service (base URL, authentication) once it exists.
+The service is not available yet. This page will give the base URL and how a client authenticates once it is.
