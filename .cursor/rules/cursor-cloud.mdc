@@ -1,0 +1,8 @@
+---
+description: Cloud agent setup
+alwaysApply: true
+---
+
+There is no code to install or run yet. `make check` runs the placeholder targets.
+
+How a cloud agent installs and runs the project will be added here by the PR that adds the first Worker.

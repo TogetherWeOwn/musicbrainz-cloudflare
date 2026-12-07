@@ -1,0 +1,4 @@
+interface:
+  display_name: "musicbrainz-cloudflare WS/2 testing"
+  short_description: "Verify a WS/2 change against real requests"
+  default_prompt: "Use $test-ws2 to verify the affected requests in a real run of musicbrainz-cloudflare."

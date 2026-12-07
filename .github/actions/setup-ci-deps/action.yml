@@ -1,0 +1,17 @@
+name: Setup CI dependencies
+description: Restore the dependency cache and run the project's `make deps` target.
+runs:
+  using: composite
+  steps:
+    # Keyed by the files that pin dependencies, so any bump starts a fresh cache.
+    - name: Restore dependency cache
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: |
+          ~/.cache/musicbrainz-cloudflare
+        key: deps-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('Makefile') }}
+
+    # The one place a project says how its dependencies are installed.
+    - name: Install dependencies
+      shell: bash
+      run: make deps
